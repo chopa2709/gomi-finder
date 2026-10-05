@@ -1,0 +1,44 @@
+{
+  "name": "gomi-finder",
+  "productName": "GomiFinder",
+  "version": "1.0.2",
+  "description": "PC内の不要ファイルを見つけて整理するツール",
+  "main": "src/main.js",
+  "author": "Eos-Lab",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "net.eos-lab.gomifinder",
+    "productName": "GomiFinder",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "GomiFinder-${version}-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "GomiFinder-${version}-setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3"
+  }
+}
